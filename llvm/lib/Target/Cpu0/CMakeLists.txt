@@ -13,3 +13,5 @@ add_llvm_target(Cpu0CodeGen
   ADD_TO_COMPONENT
   Cpu0
   )
+
+add_subdirectory(TargetInfo)
