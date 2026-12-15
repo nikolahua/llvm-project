@@ -14,4 +14,5 @@ add_llvm_target(Cpu0CodeGen
   Cpu0
   )
 
+add_subdirectory(MCTargetDesc)
 add_subdirectory(TargetInfo)
