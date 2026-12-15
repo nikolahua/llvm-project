@@ -9,6 +9,7 @@ add_public_tablegen_target(Cpu0CommonTableGen)
 
 add_llvm_target(Cpu0CodeGen
     Cpu0RegisterInfo.cpp
+    Cpu0TargetMachine.cpp
     
   ADD_TO_COMPONENT
   Cpu0
