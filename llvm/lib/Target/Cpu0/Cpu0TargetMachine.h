@@ -17,14 +17,36 @@
 namespace llvm {
 
 class Cpu0TargetMachine : public LLVMTargetMachine {
-
-
+  bool isLittle;
+  std::unique_ptr<TargetLoweringObjectFile> TLOF;
 public:
   Cpu0TargetMachine(const Target &T, const Triple &TT, StringRef CPU,
                     StringRef FS, const TargetOptions &Options,
                     std::optional<Reloc::Model> RM,
                     std::optional<CodeModel::Model> CM, CodeGenOptLevel OL,
-                    bool JIT);
+                    bool JIT, bool isLittle);
+};
+
+/// Cpu0ebTargetMachine - Cpu032 big endian target machine.
+///
+class Cpu0ebTargetMachine : public Cpu0TargetMachine {
+public:
+  Cpu0ebTargetMachine(const Target &T, const Triple &TT, StringRef CPU,
+                      StringRef FS, const TargetOptions &Options,
+                      std::optional<Reloc::Model> RM,
+                      std::optional<CodeModel::Model> CM, CodeGenOptLevel OL,
+                      bool JIT);
+};
+
+/// Cpu0elTargetMachine - Cpu032 little endian target machine.
+///
+class Cpu0elTargetMachine : public Cpu0TargetMachine {
+public:
+  Cpu0elTargetMachine(const Target &T, const Triple &TT, StringRef CPU,
+                      StringRef FS, const TargetOptions &Options,
+                      std::optional<Reloc::Model> RM,
+                      std::optional<CodeModel::Model> CM, CodeGenOptLevel OL,
+                      bool JIT);
 };
 
 } // end namespace llvm
